@@ -2,7 +2,9 @@
 
 Use an **Akai APC mini mk2** as an 8x8 clip launcher for the clip matrix on a standalone **Akai
 MPC**. The pads launch clips and light up to show what each clip is doing, the track buttons
-select tracks, and the faders set track volumes.
+select tracks, and the faders set track volumes. Optional Ableton-style extras let the faders
+switch between volume, pan, send and device, and the bottom row mute/solo/arm tracks — see
+[Fader modes](#fader-modes) and [Track-button modes](#track-button-modes).
 
 It's a device script: a small Lua file that the MPC loads by itself when the APC is plugged in.
 Nothing on the MPC is patched or modified.
@@ -52,17 +54,40 @@ row one scene, and each column one track.
 | Control | Press | With Shift held |
 |---|---|---|
 | Pad | Select and launch that clip. On an empty slot: stop that track | Select the clip without launching it |
-| Scene buttons (right) | Launch that row (scene) | Bottom button (*stop all clips*): stop all clips |
-| Track buttons (bottom) | Select that track | Buttons 5-8 (▲ ▼ ◀ ▶): move the window by one row or column |
-| Faders 1-8 | Volume of the track in that column | |
+| Scene buttons (right) | Launch that row (scene) | Buttons 1-5 (*clip stop / solo / mute / rec arm / select*): pick the **track-button mode**. Bottom button (*stop all clips*): stop all clips |
+| Track buttons (bottom) | Apply the current **track-button mode** to that track (default *select*) | Buttons 1-4 (*volume / pan / send / device*): pick the **fader mode**. Buttons 5-8 (▲ ▼ ◀ ▶): move the window |
+| Faders 1-8 | The **fader mode**'s parameter for the track in that column (volume by default) | |
+| Master fader (9) | Master track volume (always) | |
+
+### Fader modes
+
+Like Ableton's Volume/Pan/Send/Device. **Shift + track buttons 1-4** choose what the 8 faders
+control: **Volume**, **Pan**, **Send** or **Device** (the plugin's Q-Links). Shift + *Send*
+again cycles Send 1→2→3→4. While Shift is held, the active mode lights on the track-button row.
+The mode persists; the default is Volume. The 9th (master) fader always sets the master track's
+volume, whatever the mode.
+
+### Track-button modes
+
+Like Ableton's bottom row. **Shift + a scene button** (right column, top to bottom:
+*Clip Stop / Solo / Mute / Rec Arm / Select*) chooses what a plain press of the 8 track buttons
+does to each track. The mode persists until you pick another; the default is **Select** (the
+original behaviour). While Shift is held, the scene column shows the active mode lit.
+
+| Mode | A track button… | Its light is on when |
+|---|---|---|
+| Select | makes that track the current track | it's the current track |
+| Clip Stop | stops the clips on that track | that column has a clip playing or queued |
+| Solo | toggles solo on that track | the track is soloed |
+| Mute | toggles mute on that track | the track is muted |
+| Rec Arm | toggles record-arm on that track | the track is armed |
+
+The APC's side buttons are single-colour, so the active mode is what tells you what "lit" means.
 
 - **Stopping a track:** press an empty pad in its column, as you would tap an empty slot on the
   touch screen.
 - **Moving around:** Shift + the arrow buttons. The APC's window moves on its own; scrolling the
   clip matrix on the MPC's screen doesn't move it.
-- The labels printed on the track buttons (volume, pan, send, device) and on scene buttons 1-5
-  (clip stop, solo, mute, rec arm, select) aren't currently used. Neither is the master fader.
-  Suggestions welcome.
 
 ## Lights
 
@@ -76,9 +101,12 @@ row one scene, and each column one track.
 | Blinking, then pulsing red | Recording (queued, then running) |
 | Pulsing orange | Overdubbing |
 
-- **Track buttons:** the selected track's button is lit. None is lit when the selected track is
-  outside the window or is a master track.
-- **Scene buttons:** lit while that scene plays, blinking while it's queued or stopping.
+- **Track buttons:** in *select* mode the current track's button is lit (none when the selected
+  track is outside the window or is a master track); in the other track-button modes each button
+  lights to show that track's state (muted / soloed / armed / has an active clip). While Shift is
+  held the row instead shows the fader mode (the active one of volume/pan/send/device is lit).
+- **Scene buttons:** lit while that scene plays, blinking while it's queued or stopping. While
+  Shift is held the column instead shows the track-button mode, the active one lit.
 - Clip colours are shown with the APC's nearest colour, so some look slightly different from the
   MPC's screen.
 
@@ -114,4 +142,3 @@ ssh root@<ip> 'rm -r "/storage/MPC Documents/Devices/APC mini mk2"'
 ## Licence and disclaimer
 
 MIT: see [LICENSE](../../LICENSE).
-
